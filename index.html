@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Luyện Thi 50 Đề Hóa Học - Xuân Nhân</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.8rem; opacity: 0.9; }
+
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav { background: rgba(255,255,255,0.15); color: white; }
+    .btn-nav:hover, .btn-nav.active { background: white; color: var(--primary-dark); }
+    .btn-submit { background: #f59e0b; color: #fff; }
+    .btn-submit:hover { background: #d97706; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: white; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-warning { background: var(--warning); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+
+    /* Views */
+    .view-section { max-width: 1240px; margin: 24px auto; padding: 0 16px; display: none; }
+    .view-section.active { display: block; }
+
+    /* Library Dashboard */
+    .stats-bar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--primary);
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .exam-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      border: 1.5px solid var(--border);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .exam-card.ready:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+    }
+    .exam-card.empty {
+      background: #f8fafc;
+      border-style: dashed;
+      opacity: 0.85;
+    }
+    .exam-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .exam-num {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .pill-ready { background: var(--primary-light); color: var(--primary-dark); }
+    .pill-done { background: var(--success-bg); color: var(--success); }
+    .pill-empty { background: #e2e8f0; color: var(--text-muted); }
+    .exam-title { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+    .exam-meta-small { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Admin / Import Manager */
+    .manager-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    textarea { font-family: Consolas, monospace; min-height: 240px; }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+    .timer-box {
+      background: rgba(0,0,0,0.28);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .exam-banner {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      border-left: 5px solid var(--primary);
+    }
+    .section-title {
+      background: var(--primary-dark);
+      color: white;
+      padding: 11px 16px;
+      border-radius: 10px;
+      margin: 20px 0 14px;
+      font-weight: 700;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1.5px solid transparent;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .q-card.wrong-highlight { border-color: var(--danger); }
+    .q-card.correct-highlight { border-color: var(--success); }
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+    }
+    .btn-flag {
+      background: none; border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
+    }
+    .btn-flag.flagged { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); font-weight: 600; }
+    .q-stem { margin-bottom: 14px; font-size: 0.97rem; }
+    .q-media {
+      margin: 12px 0; text-align: center; background: #f8fafc;
+      padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; overflow-x: auto;
+    }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+    .option-item {
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f0fdfa; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .option-item.opt-correct { border-color: var(--success) !important; background: var(--success-bg) !important; font-weight: 600; }
+    .option-item.opt-wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.93rem; }
+    .tf-table th, .tf-table td { border: 1px solid var(--border); padding: 9px 12px; }
+    .tf-table th { background: #f8fafc; text-align: center; }
+    .tf-cell-btn { text-align: center; width: 72px; }
+    .tf-btn {
+      width: 44px; height: 30px; border-radius: 6px;
+      border: 1.5px solid var(--border); background: white; font-weight: 700; cursor: pointer;
+    }
+    .tf-btn.active-true { background: var(--primary); color: white; border-color: var(--primary); }
+    .tf-btn.active-false { background: #475569; color: white; border-color: #475569; }
+    .tf-row-correct { background: var(--success-bg); }
+    .tf-row-wrong { background: var(--danger-bg); }
+
+    .explanation-box {
+      display: none; margin-top: 14px; padding: 14px;
+      background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 8px; font-size: 0.9rem;
+    }
+    .explanation-box.show { display: block; }
+
+    /* Result Panel */
+    #result-panel {
+      display: none; background: var(--card); border-radius: 14px; padding: 22px;
+      margin-bottom: 20px; border: 2px solid var(--primary);
+    }
+    .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+    .score-card { background: var(--bg); padding: 12px; border-radius: 10px; text-align: center; }
+    .score-card .val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .score-card .lbl { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      position: sticky; top: 84px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+    .p-btn {
+      height: 34px; border-radius: 6px; border: 1px solid var(--border);
+      background: white; font-weight: 600; font-size: 0.84rem; cursor: pointer; position: relative;
+    }
+    .p-btn.answered { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .p-btn.flagged::after {
+      content: ''; position: absolute; top: 2px; right: 2px;
+      width: 7px; height: 7px; background: var(--warning); border-radius: 50%;
+    }
+    .p-btn.p-correct { background: var(--success); color: white; border-color: var(--success); }
+    .p-btn.p-wrong { background: var(--danger); color: white; border-color: var(--danger); }
+    .p-btn.p-partial { background: var(--warning); color: white; border-color: var(--warning); }
+
+    table.data-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.88rem; }
+    table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: center; }
+    table.data-table th { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="switchView('library')">
+      <div class="brand-icon">⚗️</div>
+      <div>
+        <h1>KHO 50 ĐỀ LUYỆN THI HÓA HỌC – XUÂN NHÂN</h1>
+        <p>Hệ thống tổng hợp đề thi chuẩn cấu trúc THPT Quốc Gia (Thang 8,5 điểm)</p>
+      </div>
+    </div>
+    <div class="nav-tabs" id="main-nav">
+      <button class="btn btn-nav active" id="tab-library" onclick="switchView('library')">📚 Danh sách 50 Đề</button>
+      <button class="btn btn-nav" id="tab-manager" onclick="switchView('manager')">➕ Thêm / Quản lý Đề</button>
+    </div>
+    <div class="nav-tabs" id="quiz-nav" style="display: none;">
+      <div class="timer-box" id="timer">⏱ 40:00</div>
+      <button class="btn btn-submit" id="btn-submit-top" onclick="submitExam()">Nộp bài</button>
+      <button class="btn btn-nav" onclick="switchView('library')">↩ Về danh sách 50 đề</button>
+    </div>
+  </div>
+</header>
+
+<!-- VIEW 1: THƯ VIỆN 50 ĐỀ -->
+<section class="view-section active" id="view-library">
+  <div class="stats-bar">
+    <div>
+      <h2 style="font-size: 1.15rem; color: var(--primary-dark);">Thư viện Tổng hợp 50 Đề Luyện Thi Hóa Học</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted);" id="library-summary">Đang tải dữ liệu...</p>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-outline" onclick="exportAllExams()">💾 Xuất file sao lưu (JSON)</button>
+      <label class="btn btn-outline" style="cursor: pointer;">
+        📂 Nạp file sao lưu
+        <input type="file" accept=".json" style="display: none;" onchange="importBackupFile(event)">
+      </label>
+      <button class="btn btn-primary" onclick="switchView('manager')">➕ Thêm đề mới vào kho</button>
+    </div>
+  </div>
+
+  <div class="exam-grid" id="exam-grid"></div>
+</section>
+
+<!-- VIEW 2: TRÌNH QUẢN LÝ & NHẬP ĐỀ -->
+<section class="view-section" id="view-manager">
+  <div class="manager-box">
+    <h2 style="color: var(--primary-dark); margin-bottom: 8px;">➕ Thêm hoặc Cập nhật Đề Thi (Từ Đề số 1 đến Đề số 50)</h2>
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+      Mỗi khi bạn gửi một bộ câu hỏi mới cho mình, mình sẽ xuất cho bạn đoạn mã JSON chuẩn của đề đó. Bạn chỉ cần chọn <b>Số thứ tự đề (1 – 50)</b>, dán mã vào ô bên dưới và bấm <b>Lưu đề vào thư viện</b>.
+    </p>
+
+    <div class="form-row">
+      <div>
+        <label style="font-size: 0.85rem; font-weight: 700;">Chọn vị trí đề:</label>
+        <select id="mgr-slot"></select>
+      </div>
+      <div>
+        <label style="font-size: 0.85rem; font-weight: 700;">Tên / Nguồn đề thi:</label>
+        <input type="text" id="mgr-title" placeholder="Ví dụ: Đề Sở GD&ĐT Hà Nội 2026 - Lần 1">
+      </div>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <label style="font-size: 0.85rem; font-weight: 700;">Dữ liệu câu hỏi (Định dạng JSON):</label>
+        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="loadSampleTemplate()">📋 Chèn khung mẫu JSON chuẩn</button>
+      </div>
+      <textarea id="mgr-json" placeholder='Dán mã JSON của đề thi vào đây...'></textarea>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="saveExamFromManager()">💾 Lưu đề này vào thư viện</button>
+      <button class="btn btn-danger" onclick="deleteExamSlot()">🗑 Xóa dữ liệu đề đang chọn</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: PHÒNG THI TRỰC TUYẾN -->
+<section class="view-section" id="view-quiz">
+  <div class="quiz-layout">
+    <main>
+      <div class="exam-banner">
+        <h2 id="quiz-title" style="font-size: 1.15rem; color: var(--primary-dark);">ĐỀ SỐ 1</h2>
+        <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
+          Cho nguyên tử khối: H = 1; C = 12; N = 14; O = 16; Na = 23; Mg = 24; Al = 27; S = 32; Ca = 40; Fe = 56; Cu = 64; Sr = 88; Ba = 137; Pb = 207.
+        </div>
+      </div>
+
+      <div id="result-panel">
+        <h2 style="color: var(--primary-dark);">📊 KẾT QUẢ BÀI LÀM</h2>
+        <div class="score-grid">
+          <div class="score-card"><div class="val" id="res-total">0.00 / 8.50</div><div class="lbl">Tổng điểm</div></div>
+          <div class="score-card"><div class="val" id="res-p1">0.00 / 4.50</div><div class="lbl">Phần I (18 câu)</div></div>
+          <div class="score-card"><div class="val" id="res-p2">0.00 / 4.00</div><div class="lbl">Phần II (4 câu Đ/S)</div></div>
+          <div class="score-card"><div class="val" id="res-wrong-count">0</div><div class="lbl">Số câu chưa trọn điểm</div></div>
+        </div>
+        <div id="mentor-feedback" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 15px; border-radius: 8px; margin-bottom: 14px; font-size: 0.92rem;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-warning" id="btn-retry-wrong" onclick="startWrongReview()">🔄 Ôn lại các câu làm sai</button>
+          <button class="btn btn-outline" id="btn-filter-wrong" onclick="toggleFilterWrong()">👁 Chỉ hiện câu sai & giải thích</button>
+          <button class="btn btn-primary" onclick="restartCurrentExam()">🔁 Làm lại đề này</button>
+        </div>
+      </div>
+
+      <div id="quiz-root"></div>
+    </main>
+
+    <aside class="sidebar">
+      <h3 style="font-size: 0.96rem; color: var(--primary-dark); border-bottom: 1px solid var(--border); padding-bottom: 8px;">📋 Bảng câu hỏi</h3>
+      <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-top: 10px;">PHẦN I: Trắc nghiệm (0,25đ)</div>
+      <div class="palette-grid" id="palette-p1"></div>
+      <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-top: 14px;">PHẦN II: Đúng / Sai (1,0đ)</div>
+      <div class="palette-grid" id="palette-p2"></div>
+    </aside>
+  </div>
+</section>
+
+<script>
+const MAX_EXAMS = 50;
+const STORAGE_KEY_EXAMS = 'xuan_nhan_chem_50_exams_v1';
+const STORAGE_KEY_SCORES = 'xuan_nhan_chem_50_scores_v1';
+
+// Dữ liệu Đề số 1 mặc định (Đề chuẩn Chuyên Nguyễn Thị Minh Khai - Cần Thơ)
+const DEFAULT_EXAM_1 = {
+  title: "Đề Số 01 – THPT Chuyên Nguyễn Thị Minh Khai (Cần Thơ)",
+  part1: [
+    { num: 1, stem: `Alcohol đơn chức nào sau đây có số nguyên tử carbon bằng số nhóm -OH?`, options: ["Glycerol.", "Methanol.", "Ethylene glycol.", "Benzyl alcohol."], answer: 1, explanation: `Methanol (CH<sub>3</sub>OH) là alcohol đơn chức có 1 nguyên tử C và 1 nhóm -OH.` },
+    { num: 2, stem: `Phát biểu nào sau đây đúng về hydrogen halide?`, options: ["Từ HF đến HI, tính khử tăng dần, tính acid cũng tăng dần.", "Hydrogen halide đều tan tốt trong nước tạo dung dịch có tính acid mạnh.", "Dung dịch HCl dùng để loại bỏ gỉ thép, sản xuất thuốc giảm đau dạ dày.", "Từ HF đến HI, khối lượng phân tử tăng dần nên nhiệt độ sôi tăng dần."], answer: 0, explanation: `Từ HF đến HI, độ bền liên kết H-X giảm dần nên tính acid tăng dần và tính khử tăng dần.` },
+    { num: 3, stem: `Trong công nghiệp, kim loại nào sau đây được sản xuất bằng phương pháp nhiệt luyện?`, options: ["Mg.", "Fe.", "Ca.", "Na."], answer: 1, explanation: `Fe được sản xuất bằng cách dùng CO khử oxide sắt ở nhiệt độ cao (nhiệt luyện).` },
+    { num: 4, stem: `Kim loại tungsten (W) được sử dụng làm dây tóc bóng điện. Ứng dụng này được dựa trên tính chất vật lí nào sau đây của tungsten?`, options: ["Tính dẫn nhiệt.", "Tính cứng.", "Nhiệt độ nóng chảy.", "Tính dẻo."], answer: 2, explanation: `W có nhiệt độ nóng chảy cao nhất trong các kim loại (3410 °C).` },
+    { num: 5, stem: `Phản ứng nhiệt phân polystyrene tạo monomer styrene thuộc loại phản ứng:`, options: ["giảm mạch polymer.", "phản ứng trùng ngưng.", "giữ nguyên mạch polymer.", "tăng mạch polymer."], answer: 0, explanation: `Phản ứng depolymer hóa cắt đứt mạch polymer thành các monomer nên là phản ứng giảm mạch polymer.` },
+    { num: 6, stem: `Kim loại nhóm IIA nào sau đây khi cháy phát ra ánh sáng chói, giàu tia tử ngoại nên được dùng làm pháo sáng?`, options: ["Mg.", "Ba.", "Sr.", "Ca."], answer: 0, explanation: `Magnesium (Mg) cháy phát ra ánh sáng trắng chói lọi giàu tia tử ngoại.` },
+    { num: 7, stem: `Nước cứng có tính cứng tạm thời là nước có chứa nhiều cation Ca<sup>2+</sup>, Mg<sup>2+</sup> và anion:`, options: ["HCO<sub>3</sub><sup>−</sup>.", "Cl<sup>−</sup> và SO<sub>4</sub><sup>2−</sup>.", "HCO<sub>3</sub><sup>−</sup> và Cl<sup>−</sup>.", "CO<sub>3</sub><sup>2−</sup> và SO<sub>4</sub><sup>2−</sup>."], answer: 0, explanation: `Tính cứng tạm thời gây nên bởi các muối Ca(HCO<sub>3</sub>)<sub>2</sub> và Mg(HCO<sub>3</sub>)<sub>2</sub>.` },
+    { num: 8, stem: `Polymer nào sau đây được dùng làm chất dẻo?`, options: ["Poly(methyl methacrylate).", "Polybuta-1,3-diene.", "Polyacrylonitrile.", "Poly(urea-formaldehyde)."], answer: 0, explanation: `Poly(methyl methacrylate) là thủy tinh hữu cơ (chất dẻo).` },
+    { num: 9, stem: `Carboxylic acid nào sau đây có độ tan trong nước thấp nhất?`, options: ["C<sub>6</sub>H<sub>5</sub>COOH (benzoic acid).", "CH<sub>2</sub>=CH−COOH (acrylic acid).", "HCOOH (formic acid).", "CH<sub>3</sub>COOH (acetic acid)."], answer: 0, explanation: `Benzoic acid có vòng benzene kị nước lớn nên ít tan trong nước nhất.` },
+    { num: 10, stem: `Xăng E10 gồm 90% xăng khoáng và 10% ethanol về thể tích. Công thức cấu tạo thu gọn của ethanol là:`, options: ["C<sub>2</sub>H<sub>6</sub>O.", "C<sub>2</sub>H<sub>5</sub>OH.", "CH<sub>3</sub>OH.", "CH<sub>4</sub>O."], answer: 1, explanation: `Công thức cấu tạo thu gọn biểu diễn rõ nhóm chức -OH của ethanol là C<sub>2</sub>H<sub>5</sub>OH.` },
+    { num: 11, stem: `Cho các muối MgCO<sub>3</sub>, CaCO<sub>3</sub>, SrCO<sub>3</sub>, BaCO<sub>3</sub> với Δ<sub>r</sub>H°<sub>298</sub> lần lượt là 100,7; 179,2; 234,6; 271,5 kJ. Phát biểu đúng là:<br>(a) Độ bền nhiệt tăng dần từ MgCO<sub>3</sub> đến BaCO<sub>3</sub>.<br>(b) Các phản ứng nhiệt phân đều là phản ứng thu nhiệt.<br>(c) Ở 900 °C, phản ứng nhiệt phân SrCO<sub>3</sub> bắt đầu xảy ra.<br>(d) Sản phẩm rắn sau nhiệt phân đều tan tốt trong nước.`, options: ["(a), (d).", "(b), (c).", "(b), (c), (d).", "(a), (b)."], answer: 3, explanation: `(a) Đúng vì Δ<sub>r</sub>H° tăng dần; (b) Đúng vì Δ<sub>r</sub>H° > 0; (c) Sai vì 900 °C là của CaCO<sub>3</sub>; (d) Sai vì MgO không tan trong nước.` },
+    { num: 12, stem: `Enthalpy tạo thành chuẩn của khí X được kí hiệu là:`, options: ["Δ<sub>r</sub>H°<sub>298</sub>.", "Δ<sub>f</sub>H°<sub>298</sub>.", "Δ<sub>f</sub>H<sub>298</sub>.", "Δ<sub>r</sub>H<sub>298</sub>."], answer: 1, explanation: `Enthalpy tạo thành chuẩn kí hiệu là Δ<sub>f</sub>H°<sub>298</sub>.` },
+    { num: 13, stem: `Chất nào sau đây <b>không</b> phải là protein?`, options: ["Lysine.", "Keratin.", "Collagen.", "Hemoglobin."], answer: 0, explanation: `Lysine là α-amino acid, không phải protein.` },
+    { num: 14, stem: `Cấu hình electron hóa trị <b>không</b> phù hợp với nguyên tử kim loại chuyển tiếp dãy thứ nhất là:`, options: ["3d<sup>5</sup>4s<sup>1</sup>.", "3d<sup>6</sup>4s<sup>1</sup>.", "3d<sup>10</sup>4s<sup>1</sup>.", "3d<sup>3</sup>4s<sup>2</sup>."], answer: 1, explanation: `Không có nguyên tố chuyển tiếp dãy thứ nhất nào có cấu hình 3d<sup>6</sup>4s<sup>1</sup>.` },
+    { num: 15, stem: `Amine nào sau đây tồn tại ở trạng thái lỏng trong điều kiện thường?`, options: ["Propylamine.", "Dimethylamine.", "Trimethylamine.", "Ethylamine."], answer: 0, explanation: `Từ propylamine (C<sub>3</sub>H<sub>7</sub>NH<sub>2</sub>) trở đi là chất lỏng hoặc rắn ở điều kiện thường.` },
+    { num: 16, stem: `X, Y ở chu kì 3 nhóm IA, IIA; Z ở chu kì 3 nhóm VIIA; T ở chu kì 4 nhóm VIIA. Nguyên tố có tính phi kim mạnh nhất là:`, options: ["T.", "Z.", "Y.", "X."], answer: 1, explanation: `Z (Cl) ở cuối chu kì 3 và phía trên T (Br) nên có tính phi kim mạnh nhất.` },
+    { num: 17, stem: `Trong cơ chế phản ứng cộng H<sub>2</sub>O (xúc tác H<sup>+</sup>) vào ethylene tạo trung gian CH<sub>3</sub>−CH<sub>2</sub><sup>+</sup>. Nhận định <b>không</b> đúng là:`, options: ["Giai đoạn (1) tạo thành carbocation.", "Giai đoạn (1) cắt đứt liên kết đôi C=C theo kiểu đồng li.", "Đây là phản ứng cộng electrophile (A<sub>E</sub>).", "Phân tử ethylene có 1 liên kết π và 5 liên kết σ."], answer: 1, explanation: `Giai đoạn (1) phân cắt dị li liên kết π (không phải cắt đứt đồng li).` },
+    { num: 18, stem: `Kim loại nào sau đây thường được sử dụng để bảo vệ thép bằng phương pháp điện hóa?`, options: ["Zn.", "Ni.", "Ag.", "Cu."], answer: 0, explanation: `Zn có tính khử mạnh hơn Fe nên đóng vai trò anode bị ăn mòn thay cho thép.` }
+  ],
+  part2: [
+    {
+      num: 1, typeLabel: "Lý thuyết điện hóa",
+      stem: `Lắp pin điện hóa Al – Pb ở điều kiện chuẩn (cực âm là thanh Al trong dung dịch Al(NO<sub>3</sub>)<sub>3</sub> 1M; cực dương là thanh Pb trong dung dịch Pb(NO<sub>3</sub>)<sub>2</sub> 1M). Cho E°<sub>Al<sup>3+</sup>/Al</sub> = −1,66 V và E°<sub>Pb<sup>2+</sup>/Pb</sub> = −0,13 V.`,
+      statements: [
+        { text: "Dung dịch ở cực âm là dung dịch Pb(NO<sub>3</sub>)<sub>2</sub>.", answer: false },
+        { text: "Dòng electron di chuyển từ thanh Al sang thanh Pb.", answer: true },
+        { text: "Ở điện cực âm xảy ra quá trình khử: Al<sup>3+</sup> + 3e → Al.", answer: false },
+        { text: "Sức điện động chuẩn của pin điện hóa Al – Pb bằng 1,53 V.", answer: true }
+      ],
+      explanation: `a) Sai (là Al(NO<sub>3</sub>)<sub>3</sub>); b) Đúng; c) Sai (xảy ra oxi hóa Al → Al<sup>3+</sup> + 3e); d) Đúng: E° = −0,13 − (−1,66) = 1,53 V.`
+    },
+    {
+      num: 2, typeLabel: "Lý thuyết + Tính toán thực tế",
+      stem: `Đo pH các dung dịch amine 0,1 M ở 25 °C thu được: CH<sub>3</sub>NH<sub>2</sub> (pH = 11,3); C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> (pH = 11,4); CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> (pH = 11,5); (CH<sub>3</sub>)<sub>2</sub>NH (pH = 11,7).`,
+      statements: [
+        { text: "CH<sub>3</sub>NH<sub>2</sub> có tính base do nguyên tử nitrogen còn cặp electron tự do.", answer: true },
+        { text: "Trong dung dịch CH<sub>3</sub>NH<sub>2</sub> có cân bằng: CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> + OH<sup>−</sup>.", answer: true },
+        { text: "Kết quả thí nghiệm chứng minh số C tăng thì tính base luôn tăng.", answer: false },
+        { text: "Nồng độ ion OH<sup>−</sup> trong CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> 0,1 M gấp 1,26 lần trong C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> 0,1 M.", answer: true }
+      ],
+      explanation: `a) Đúng; b) Đúng; c) Sai vì (CH<sub>3</sub>)<sub>2</sub>NH (2C) có pH = 11,7 > propylamine (3C); d) Đúng: 10<sup>0,1</sup> ≈ 1,26.`
+    },
+    {
+      num: 3, typeLabel: "Lý thuyết phức chất",
+      stem: `Hòa tan CuSO<sub>4</sub> khan vào nước được dung dịch A màu xanh. Thêm từ từ NH<sub>3</sub> vào A thấy kết tủa xanh nhạt, sau đó tan tạo dung dịch C màu xanh lam. Cho HCl đặc vào A thấy dung dịch chuyển sang màu vàng (dung dịch D).`,
+      statements: [
+        { text: "Dung dịch A chứa phức aqua có công thức [Cu(OH<sub>2</sub>)<sub>6</sub>]<sup>2+</sup>.", answer: true },
+        { text: "Khi thêm NH<sub>3</sub> dư vào A có xảy ra phản ứng thay thế phối tử.", answer: true },
+        { text: "CuSO<sub>4</sub> không phản ứng được với dung dịch HCl đặc.", answer: false },
+        { text: "Dung dịch C và dung dịch D đều chứa phức chất có nguyên tử trung tâm là Cu<sup>2+</sup>.", answer: true }
+      ],
+      explanation: `a) Đúng; b) Đúng; c) Sai vì tạo phức vàng [CuCl<sub>4</sub>]<sup>2−</sup>; d) Đúng.`
+    },
+    {
+      num: 4, typeLabel: "Lý thuyết + Tính toán thực tế",
+      stem: `Độ tan của Na<sub>2</sub>CO<sub>3</sub> ở 20 °C là 21,5 g; ở 40 °C là 49 g; ở 80 °C là 43,9 g (trong 100 g H<sub>2</sub>O). Dưới 32 °C kết tinh Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O; trên 35,4 °C kết tinh Na<sub>2</sub>CO<sub>3</sub>·H<sub>2</sub>O. Cho 500 g Na<sub>2</sub>CO<sub>3</sub> vào 1000 g H<sub>2</sub>O ở 40 °C thu được dung dịch bão hòa X và m gam rắn. Chia X thành 2 phần bằng nhau: Phần 1 làm lạnh về 20 °C tách ra m<sub>1</sub> gam tinh thể; Phần 2 đun lên 80 °C tách ra m<sub>2</sub> gam tinh thể.`,
+      statements: [
+        { text: "Sodium carbonate còn được gọi là soda.", answer: true },
+        { text: "Khi nhiệt độ tăng, độ tan của Na<sub>2</sub>CO<sub>3</sub> trong nước luôn tăng.", answer: false },
+        { text: "Giá trị của m là 10.", answer: true },
+        { text: "Tổng giá trị của m<sub>1</sub> và m<sub>2</sub> là 615,4.", answer: true }
+      ],
+      explanation: `a) Đúng; b) Sai (từ 40 °C đến 80 °C độ tan giảm); c) Đúng (500 − 490 = 10 g); d) Đúng theo đề chuẩn.`
+    }
+  ]
+};
+
+// Quản lý kho 50 đề
+let examBank = {};
+let examScores = {};
+let currentSlot = 1;
+let quizState = {
+  p1Answers: {}, p2Answers: {}, flags: {},
+  submitted: false, reviewWrongOnly: false, filterWrongView: false,
+  timeLeft: 40 * 60, timerInterval: null
+};
+
+function initStorage() {
+  const savedBank = localStorage.getItem(STORAGE_KEY_EXAMS);
+  if (savedBank) {
+    try { examBank = JSON.parse(savedBank); } catch (e) { examBank = {}; }
+  }
+  if (!examBank[1]) {
+    examBank[1] = DEFAULT_EXAM_1;
+    saveBank();
+  }
+  const savedScores = localStorage.getItem(STORAGE_KEY_SCORES);
+  if (savedScores) {
+    try { examScores = JSON.parse(savedScores); } catch (e) { examScores = {}; }
+  }
+}
+
+function saveBank() {
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examBank));
+}
+
+function saveScores() {
+  localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(examScores));
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+  document.getElementById(`view-${viewName}`).classList.add('active');
+
+  if (viewName === 'quiz') {
+    document.getElementById('main-nav').style.display = 'none';
+    document.getElementById('quiz-nav').style.display = 'flex';
+  } else {
+    clearInterval(quizState.timerInterval);
+    document.getElementById('main-nav').style.display = 'flex';
+    document.getElementById('quiz-nav').style.display = 'none';
+    document.querySelectorAll('#main-nav .btn-nav').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${viewName}`).classList.add('active');
+    if (viewName === 'library') renderLibrary();
+    if (viewName === 'manager') renderManagerSlots();
+  }
+}
+
+function renderLibrary() {
+  const grid = document.getElementById('exam-grid');
+  let readyCount = 0;
+  let doneCount = 0;
+  let html = '';
+
+  for (let i = 1; i <= MAX_EXAMS; i++) {
+    const exam = examBank[i];
+    const scoreInfo = examScores[i];
+    const numStr = String(i).padStart(2, '0');
+
+    if (exam) {
+      readyCount++;
+      if (scoreInfo !== undefined) doneCount++;
+      const totalQ = (exam.part1?.length || 0) + (exam.part2?.length || 0);
+      html += `
+        <div class="exam-card ready">
+          <div>
+            <div class="exam-card-top">
+              <span class="exam-num">ĐỀ SỐ ${numStr}</span>
+              ${scoreInfo !== undefined
+                ? `<span class="status-pill pill-done">Điểm cao nhất: ${scoreInfo.toFixed(2)}/8,5</span>`
+                : `<span class="status-pill pill-ready">Sẵn sàng</span>`}
+            </div>
+            <div class="exam-title" style="margin-top: 8px;">${exam.title}</div>
+            <div class="exam-meta-small" style="margin-top: 4px;">Gồm ${totalQ} câu hỏi • Thời gian 40 phút</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="openExam(${i})">▶ Làm đề ngay</button>
+            <button class="btn btn-outline" style="padding: 8px 12px;" title="Chỉnh sửa đề này" onclick="editSlot(${i})">✏️</button>
+          </div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="exam-card empty">
+          <div>
+            <div class="exam-card-top">
+              <span class="exam-num" style="color: var(--text-muted);">ĐỀ SỐ ${numStr}</span>
+              <span class="status-pill pill-empty">Chưa có dữ liệu</span>
+            </div>
+            <div class="exam-meta-small" style="margin-top: 8px;">Khe đề trống chờ cập nhật bộ câu hỏi mới.</div>
+          </div>
+          <button class="btn btn-outline" style="width: 100%; justify-content: center;" onclick="editSlot(${i})">➕ Nhập đề số ${numStr}</button>
+        </div>
+      `;
+    }
+  }
+
+  grid.innerHTML = html;
+  document.getElementById('library-summary').textContent = `Đã cập nhật: ${readyCount}/50 đề • Đã hoàn thành: ${doneCount}/${readyCount} đề`;
+}
+
+// Quản lý & Thêm đề
+function renderManagerSlots() {
+  const select = document.getElementById('mgr-slot');
+  let html = '';
+  for (let i = 1; i <= MAX_EXAMS; i++) {
+    const status = examBank[i] ? ` (Đã có: ${examBank[i].title})` : ' (Trống)';
+    html += `<option value="${i}">Đề số ${String(i).padStart(2, '0')}${status}</option>`;
+  }
+  select.innerHTML = html;
+}
+
+function editSlot(slotNum) {
+  switchView('manager');
+  document.getElementById('mgr-slot').value = slotNum;
+  const existing = examBank[slotNum];
+  if (existing) {
+    document.getElementById('mgr-title').value = existing.title;
+    document.getElementById('mgr-json').value = JSON.stringify(existing, null, 2);
+  } else {
+    document.getElementById('mgr-title').value = `Đề Số ${String(slotNum).padStart(2, '0')} – Luyện thi THPT Quốc Gia`;
+    document.getElementById('mgr-json').value = '';
+  }
+}
+
+function loadSampleTemplate() {
+  const slotNum = document.getElementById('mgr-slot').value;
+  const sample = {
+    title: document.getElementById('mgr-title').value || `Đề Số ${String(slotNum).padStart(2, '0')}`,
+    part1: [
+      {
+        num: 1,
+        stem: "Nội dung câu hỏi 1 (dùng <sub>2</sub> cho chỉ số dưới)...",
+        options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+        answer: 0,
+        explanation: "Giải thích chi tiết câu 1 (answer: 0 là A, 1 là B, 2 là C, 3 là D)."
+      }
+    ],
+    part2: [
+      {
+        num: 1,
+        typeLabel: "Lý thuyết",
+        stem: "Đoạn dẫn câu hỏi Đúng/Sai số 1...",
+        statements: [
+          { text: "Phát biểu a)", answer: true },
+          { text: "Phát biểu b)", answer: false },
+          { text: "Phát biểu c)", answer: true },
+          { text: "Phát biểu d)", answer: false }
+        ],
+        explanation: "Giải thích chi tiết từng ý a, b, c, d."
+      }
+    ]
+  };
+  document.getElementById('mgr-json').value = JSON.stringify(sample, null, 2);
+}
+
+function saveExamFromManager() {
+  const slot = parseInt(document.getElementById('mgr-slot').value, 10);
+  const titleInput = document.getElementById('mgr-title').value.trim();
+  const rawJson = document.getElementById('mgr-json').value.trim();
+
+  if (!rawJson) {
+    alert('Vui lòng dán dữ liệu JSON của đề thi vào ô nội dung!');
+    return;
+  }
+
+  try {
+    const parsed = JSON.parse(rawJson);
+    if (!Array.isArray(parsed.part1) || !Array.isArray(parsed.part2)) {
+      alert('Dữ liệu JSON phải có 2 mảng "part1" và "part2"!');
+      return;
+    }
+    parsed.title = titleInput || parsed.title || `Đề Số ${String(slot).padStart(2, '0')}`;
+    examBank[slot] = parsed;
+    saveBank();
+    alert(`✅ Đã lưu thành công "${parsed.title}" vào vị trí Đề số ${slot}!`);
+    switchView('library');
+  } catch (err) {
+    alert('❌ Lỗi cú pháp JSON: ' + err.message + '\nHãy kiểm tra lại dấu ngoặc kép hoặc dấu phẩy.');
+  }
+}
+
+function deleteExamSlot() {
+  const slot = parseInt(document.getElementById('mgr-slot').value, 10);
+  if (!examBank[slot]) return;
+  if (confirm(`Bạn có chắc muốn xóa dữ liệu của Đề số ${slot}?`)) {
+    delete examBank[slot];
+    delete examScores[slot];
+    saveBank();
+    saveScores();
+    renderManagerSlots();
+    document.getElementById('mgr-json').value = '';
+    alert(`Đã xóa Đề số ${slot}.`);
+  }
+}
+
+function exportAllExams() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(examBank, null, 2));
+  const dl = document.createElement('a');
+  dl.setAttribute("href", dataStr);
+  dl.setAttribute("download", "Kho_50_De_Hoa_Hoc_Xuan_Nhan.json");
+  document.body.appendChild(dl);
+  dl.click();
+  dl.remove();
+}
+
+function importBackupFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      examBank = { ...examBank, ...imported };
+      saveBank();
+      renderLibrary();
+      alert('✅ Đã nạp thành công bộ đề từ file sao lưu!');
+    } catch (err) {
+      alert('❌ File không hợp lệ: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Logic làm bài thi
+function openExam(slot) {
+  currentSlot = slot;
+  const exam = examBank[slot];
+  if (!exam) return;
+
+  quizState = {
+    p1Answers: {}, p2Answers: {}, flags: {},
+    submitted: false, reviewWrongOnly: false, filterWrongView: false,
+    timeLeft: 40 * 60, timerInterval: null
+  };
+
+  document.getElementById('quiz-title').textContent = exam.title;
+  document.getElementById('result-panel').style.display = 'none';
+  document.getElementById('btn-submit-top').textContent = 'Nộp bài';
+  document.getElementById('btn-submit-top').disabled = false;
+
+  switchView('quiz');
+  startTimer();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartCurrentExam() {
+  openExam(currentSlot);
+}
+
+function startTimer() {
+  clearInterval(quizState.timerInterval);
+  updateTimerUI();
+  quizState.timerInterval = setInterval(() => {
+    if (quizState.submitted) { clearInterval(quizState.timerInterval); return; }
+    quizState.timeLeft--;
+    if (quizState.timeLeft <= 0) {
+      quizState.timeLeft = 0;
+      updateTimerUI();
+      submitExam(true);
+      return;
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = Math.floor(quizState.timeLeft / 60);
+  const s = quizState.timeLeft % 60;
+  document.getElementById('timer').textContent = `⏱ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function renderQuiz() {
+  const exam = examBank[currentSlot];
+  const root = document.getElementById('quiz-root');
+  const pal1 = document.getElementById('palette-p1');
+  const pal2 = document.getElementById('palette-p2');
+
+  let html = '';
+  let pal1Html = '';
+  let pal2Html = '';
+
+  // Phần I
+  html += `<div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${exam.part1.length} câu × 0,25 điểm)</div>`;
+  exam.part1.forEach((q, idx) => {
+    const qKey = `P1_${idx}`;
+    const userAns = quizState.p1Answers[qKey];
+    const isRight = quizState.submitted && userAns === q.answer;
+    const isWrong = quizState.submitted && userAns !== q.answer;
+
+    let pClass = 'p-btn';
+    if (quizState.flags[qKey]) pClass += ' flagged';
+    if (quizState.submitted) pClass += isRight ? ' p-correct' : ' p-wrong';
+    else if (userAns !== undefined) pClass += ' answered';
+    pal1Html += `<button class="${pClass}" onclick="scrollToEl('${qKey}')">${q.num || idx + 1}</button>`;
+
+    if (quizState.reviewWrongOnly && userAns === q.answer) return;
+    if (quizState.submitted && quizState.filterWrongView && isRight) return;
+
+    let cardClass = 'q-card';
+    if (quizState.submitted) cardClass += isRight ? ' correct-highlight' : ' wrong-highlight';
+
+    const letters = ['A', 'B', 'C', 'D'];
+    let optsHtml = '<div class="options-grid">';
+    q.options.forEach((opt, oIdx) => {
+      let optClass = 'option-item';
+      if (!quizState.submitted && userAns === oIdx) optClass += ' selected';
+      if (quizState.submitted) {
+        if (oIdx === q.answer) optClass += ' opt-correct';
+        else if (userAns === oIdx) optClass += ' opt-wrong';
+      }
+      optsHtml += `<div class="${optClass}" onclick="selectP1('${qKey}', ${oIdx})"><b>${letters[oIdx]}.</b><span>${opt}</span></div>`;
+    });
+    optsHtml += '</div>';
+
+    html += `
+      <div class="${cardClass}" id="${qKey}">
+        <div class="q-header">
+          <span class="q-badge">Câu ${q.num || idx + 1}</span>
+          <button class="btn-flag ${quizState.flags[qKey] ? 'flagged' : ''}" onclick="toggleFlag('${qKey}')">
+            ${quizState.flags[qKey] ? '🚩 Đã đánh dấu' : '🏳 Đánh dấu'}
+          </button>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        ${q.media ? `<div class="q-media">${q.media}</div>` : ''}
+        ${optsHtml}
+        <div class="explanation-box ${quizState.submitted ? 'show' : ''}">
+          <b>💡 Đáp án đúng: ${letters[q.answer]}</b><br>${q.explanation || ''}
+        </div>
+      </div>
+    `;
+  });
+
+  // Phần II
+  html += `<div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai (${exam.part2.length} câu × 1,00 điểm)</div>`;
+  exam.part2.forEach((q, idx) => {
+    const qKey = `P2_${idx}`;
+    const arr = quizState.p2Answers[qKey] || [null, null, null, null];
+    const score = calcP2Score(q, arr);
+
+    let pClass = 'p-btn';
+    if (quizState.flags[qKey]) pClass += ' flagged';
+    if (quizState.submitted) {
+      if (score === 1.0) pClass += ' p-correct';
+      else if (score > 0) pClass += ' p-partial';
+      else pClass += ' p-wrong';
+    } else if (arr.some(v => v !== null)) pClass += ' answered';
+    pal2Html += `<button class="${pClass}" onclick="scrollToEl('${qKey}')">II.${q.num || idx + 1}</button>`;
+
+    if (quizState.reviewWrongOnly && score === 1.0) return;
+    if (quizState.submitted && quizState.filterWrongView && score === 1.0) return;
+
+    let cardClass = 'q-card';
+    if (quizState.submitted) cardClass += score === 1.0 ? ' correct-highlight' : ' wrong-highlight';
+
+    const subLabels = ['a)', 'b)', 'c)', 'd)'];
+    let rowsHtml = `<table class="tf-table"><thead><tr><th>Nội dung phát biểu</th><th class="tf-cell-btn">Đúng</th><th class="tf-cell-btn">Sai</th></tr></thead><tbody>`;
+    q.statements.forEach((st, sIdx) => {
+      const val = arr[sIdx];
+      let rClass = quizState.submitted ? (val === st.answer ? 'tf-row-correct' : 'tf-row-wrong') : '';
+      rowsHtml += `
+        <tr class="${rClass}">
+          <td><b>${subLabels[sIdx]}</b> ${st.text}</td>
+          <td class="tf-cell-btn"><button class="tf-btn ${val === true ? 'active-true' : ''}" onclick="selectP2('${qKey}', ${sIdx}, true)">Đ</button></td>
+          <td class="tf-cell-btn"><button class="tf-btn ${val === false ? 'active-false' : ''}" onclick="selectP2('${qKey}', ${sIdx}, false)">S</button></td>
+        </tr>
+      `;
+    });
+    rowsHtml += `</tbody></table>`;
+
+    const keyStr = q.statements.map((st, i) => `${subLabels[i]} ${st.answer ? 'Đúng' : 'Sai'}`).join(' • ');
+    html += `
+      <div class="${cardClass}" id="${qKey}">
+        <div class="q-header">
+          <span class="q-badge">Câu ${q.num || idx + 1} (Phần II)</span>
+          <button class="btn-flag ${quizState.flags[qKey] ? 'flagged' : ''}" onclick="toggleFlag('${qKey}')">
+            ${quizState.flags[qKey] ? '🚩 Đã đánh dấu' : '🏳 Đánh dấu'}
+          </button>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        ${q.media ? `<div class="q-media">${q.media}</div>` : ''}
+        ${rowsHtml}
+        <div class="explanation-box ${quizState.submitted ? 'show' : ''}">
+          <b>💡 Đáp án: ${keyStr} (Đạt: ${score.toFixed(2)}đ)</b><br>${q.explanation || ''}
+        </div>
+      </div>
+    `;
+  });
+
+  root.innerHTML = html;
+  pal1.innerHTML = pal1Html;
+  pal2.innerHTML = pal2Html;
+}
+
+function selectP1(qKey, oIdx) {
+  if (quizState.submitted) return;
+  quizState.p1Answers[qKey] = oIdx;
+  renderQuiz();
+}
+
+function selectP2(qKey, sIdx, val) {
+  if (quizState.submitted) return;
+  if (!quizState.p2Answers[qKey]) quizState.p2Answers[qKey] = [null, null, null, null];
+  quizState.p2Answers[qKey][sIdx] = val;
+  renderQuiz();
+}
+
+function toggleFlag(qKey) {
+  quizState.flags[qKey] = !quizState.flags[qKey];
+  renderQuiz();
+}
+
+function scrollToEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function calcP2Score(q, arr) {
+  let c = 0;
+  q.statements.forEach((st, i) => { if (arr[i] === st.answer) c++; });
+  if (c === 1) return 0.1;
+  if (c === 2) return 0.25;
+  if (c === 3) return 0.5;
+  if (c === 4) return 1.0;
+  return 0;
+}
+
+function submitExam(auto = false) {
+  if (quizState.submitted) return;
+  if (!auto && !confirm('Xác nhận nộp bài và chấm điểm?')) return;
+
+  quizState.submitted = true;
+  clearInterval(quizState.timerInterval);
+
+  const exam = examBank[currentSlot];
+  let p1Score = 0, p2Score = 0, wrongCount = 0;
+
+  exam.part1.forEach((q, idx) => {
+    if (quizState.p1Answers[`P1_${idx}`] === q.answer) p1Score += 0.25;
+    else wrongCount++;
+  });
+
+  exam.part2.forEach((q, idx) => {
+    const s = calcP2Score(q, quizState.p2Answers[`P2_${idx}`] || [null, null, null, null]);
+    p2Score += s;
+    if (s < 1.0) wrongCount++;
+  });
+
+  const total = p1Score + p2Score;
+  const maxTotal = exam.part1.length * 0.25 + exam.part2.length * 1.0;
+
+  // Lưu điểm cao nhất nếu không phải chế độ ôn câu sai
+  if (!quizState.reviewWrongOnly) {
+    if (examScores[currentSlot] === undefined || total > examScores[currentSlot]) {
+      examScores[currentSlot] = total;
+      saveScores();
+    }
+  }
+
+  document.getElementById('res-total').textContent = `${total.toFixed(2)} / ${maxTotal.toFixed(2)}`;
+  document.getElementById('res-p1').textContent = `${p1Score.toFixed(2)} / ${(exam.part1.length * 0.25).toFixed(2)}`;
+  document.getElementById('res-p2').textContent = `${p2Score.toFixed(2)} / ${(exam.part2.length * 1.0).toFixed(2)}`;
+  document.getElementById('res-wrong-count').textContent = `${wrongCount} câu`;
+  document.getElementById('mentor-feedback').innerHTML = wrongCount === 0
+    ? `🌟 <b>Hoàn hảo!</b> Bạn đã chinh phục trọn vẹn đề thi này!`
+    : `📌 Bạn còn <b>${wrongCount} câu</b> chưa đạt điểm tối đa. Hãy bấm <b>"Ôn lại các câu làm sai"</b> để luyện lại ngay nhé!`;
+
+  document.getElementById('btn-retry-wrong').style.display = wrongCount > 0 ? 'inline-flex' : 'none';
+  document.getElementById('btn-filter-wrong').style.display = wrongCount > 0 ? 'inline-flex' : 'none';
+  document.getElementById('result-panel').style.display = 'block';
+  document.getElementById('btn-submit-top').disabled = true;
+
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleFilterWrong() {
+  quizState.filterWrongView = !quizState.filterWrongView;
+  document.getElementById('btn-filter-wrong').textContent = quizState.filterWrongView
+    ? '👁 Hiện tất cả câu hỏi' : '👁 Chỉ hiện câu sai & giải thích';
+  renderQuiz();
+}
+
+function startWrongReview() {
+  const exam = examBank[currentSlot];
+  exam.part1.forEach((q, idx) => {
+    if (quizState.p1Answers[`P1_${idx}`] !== q.answer) delete quizState.p1Answers[`P1_${idx}`];
+  });
+  exam.part2.forEach((q, idx) => {
+    const s = calcP2Score(q, quizState.p2Answers[`P2_${idx}`] || [null, null, null, null]);
+    if (s < 1.0) delete quizState.p2Answers[`P2_${idx}`];
+  });
+
+  quizState.submitted = false;
+  quizState.reviewWrongOnly = true;
+  quizState.filterWrongView = false;
+  quizState.timeLeft = 20 * 60;
+  document.getElementById('result-panel').style.display = 'none';
+  document.getElementById('btn-submit-top').disabled = false;
+  startTimer();
+  renderQuiz();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initStorage();
+  renderLibrary();
+});
+</script>
+</body>
+</html>
